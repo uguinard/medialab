@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Menfis MediaLab — 3 Categories · 19 Ideas · 8 Formulas · Aves Field Kit · Shot School</title>
+<title>Menfis MediaLab — 3 Categories · 20 Ideas · 9 Formulas · All-Hands Rehearsal · Shot School</title>
 <style>
 /* ============ TOKENS ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -79,7 +79,7 @@ a{color:inherit;text-decoration:none}
 .iconbtn:active{transform:translateY(0) scale(.94)}
 .iconbtn[aria-expanded="true"],.iconbtn.on{color:#0A0E15;background:var(--amber);border-color:var(--amber)}
 .progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:rgba(255,255,255,.06)}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--acid),var(--amber),var(--magenta));box-shadow:0 0 14px rgba(255,183,3,.6);transition:width .45s var(--ease)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--acid),var(--amber),var(--red),var(--magenta));box-shadow:0 0 14px rgba(255,183,3,.6);transition:width .45s var(--ease)}
 
 /* ============ STAGE ============ */
 .stage{position:absolute;left:0;right:0;top:var(--bar-top);bottom:var(--bar-bottom);z-index:10}
@@ -89,6 +89,7 @@ a{color:inherit;text-decoration:none}
 .slide[data-cat="a"]{--pc:var(--teal);--pc-ink:#04140F}
 .slide[data-cat="b"]{--pc:var(--amber);--pc-ink:#1A1200}
 .slide[data-cat="c"]{--pc:var(--magenta);--pc-ink:#2A0016}
+.slide[data-cat="all"]{--pc:var(--red);--pc-ink:#fff}
 .slide.active .stag>*{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .kicker{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:.7rem;flex-wrap:wrap}
@@ -123,6 +124,8 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
 .btn svg{width:17px;height:17px}
 .btn.solid{background:linear-gradient(100deg,var(--amber),#FF8A00);color:#12100A;box-shadow:0 12px 30px -12px var(--amber)}
 .btn.solid:hover{transform:translateY(-3px);box-shadow:0 18px 36px -12px var(--amber)}
+.btn.hot{background:linear-gradient(100deg,var(--red),#FF6B5A);color:#fff;box-shadow:0 12px 30px -12px var(--red)}
+.btn.hot:hover{transform:translateY(-3px);box-shadow:0 18px 36px -12px var(--red)}
 .btn.line{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.04)}
 .btn.line:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px);background:rgba(33,182,168,.1)}
 .btn.acid{border-color:rgba(184,230,46,.55);color:var(--acid);background:rgba(184,230,46,.1)}
@@ -150,6 +153,9 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
 .note.green{background:rgba(184,230,46,.09);border-color:rgba(184,230,46,.45)}
 .note.green:hover{background:rgba(184,230,46,.16)}
 .note.green b,.note.green .go{color:var(--acid)}
+.note.red{background:rgba(230,57,70,.12);border-color:rgba(230,57,70,.55)}
+.note.red:hover{background:rgba(230,57,70,.2)}
+.note.red b,.note.red .go{color:#FF8A93}
 .warn{padding:.9rem 1.2rem;border-radius:var(--r-m);text-align:center;font-weight:800;color:#FFC9CE;
   background:rgba(230,57,70,.14);border:1px dashed rgba(230,57,70,.6);font-size:1rem}
 
@@ -168,6 +174,14 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
 .cat .meta span{font-size:.7rem;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
 .cat .open{display:inline-flex;align-items:center;gap:.4rem;font-weight:900;font-size:.85rem;color:var(--c)}
 .cat:hover .open{gap:.7rem}
+.allhands{--c:var(--red);width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;text-align:left;margin-top:1rem;
+  padding:1rem 1.2rem;border-radius:var(--r-l);background:linear-gradient(100deg,rgba(230,57,70,.18),rgba(255,183,3,.06));
+  border:1px solid rgba(230,57,70,.5);transition:transform .22s var(--ease),box-shadow .22s}
+.allhands:hover{transform:translateY(-4px);box-shadow:0 20px 38px -22px var(--red)}
+.allhands .big{font-size:2rem}
+.allhands h3{font-size:1.05rem;color:var(--cream);margin-bottom:.2rem}
+.allhands p{font-size:.86rem;color:var(--muted);line-height:1.45}
+.allhands .go{font-weight:900;color:#FF8A93;white-space:nowrap}
 
 /* ============ FORMULA INDEX ============ */
 .findex{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
@@ -222,6 +236,10 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
 .fact{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .85rem;border-radius:999px;border:1px solid rgba(184,230,46,.35);
   background:rgba(184,230,46,.08);font-size:.82rem;color:var(--cream)}
 .fact b{color:var(--acid);font-weight:900}
+.fact.red{border-color:rgba(230,57,70,.45);background:rgba(230,57,70,.1)}
+.fact.red b{color:#FF8A93}
+.fact.blue{border-color:rgba(58,134,255,.4);background:rgba(58,134,255,.1)}
+.fact.blue b{color:var(--blue)}
 .fgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:1.1rem;align-items:start}
 .timeline{display:grid;gap:.4rem}
 .trow{display:grid;grid-template-columns:98px 1fr auto;gap:.9rem;align-items:center;width:100%;text-align:left;padding:.6rem .85rem;border-radius:var(--r-s);
@@ -239,11 +257,14 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
 .box ul{list-style:none;display:grid;gap:.28rem}
 .box li{font-size:.86rem;color:var(--text);line-height:1.4}
 .box li em{color:var(--muted);font-style:normal}
+.box li b{color:var(--cream)}
 .box.rules{border-color:rgba(255,183,3,.35);background:rgba(255,183,3,.06)}
 .box.ethics{border-color:rgba(230,57,70,.5);background:rgba(230,57,70,.09)}
 .box.ethics h4{color:#FF8A93}
 .box.gear{border-color:rgba(184,230,46,.35);background:rgba(184,230,46,.06)}
 .box.gear h4{color:var(--acid)}
+.box.run{border-color:rgba(58,134,255,.4);background:rgba(58,134,255,.08)}
+.box.run h4{color:var(--blue)}
 .techchips{display:flex;flex-wrap:wrap;gap:.35rem}
 .tc{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .65rem;border-radius:999px;font-size:.76rem;font-weight:700;
   border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);transition:.18s var(--ease)}
@@ -258,6 +279,26 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
 .jump{display:inline-flex;align-items:center;gap:.4rem;padding:.38rem .85rem;border-radius:999px;font-size:.8rem;font-weight:800;
   border:1px solid var(--pc);color:var(--pc);transition:.18s var(--ease)}
 .jump:hover{background:var(--pc);color:var(--pc-ink);transform:translateY(-2px)}
+
+/* ============ SCRIPT SLIDE ============ */
+.script-tools{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.script-grid{display:grid;gap:.7rem;max-width:1150px;margin:0 auto}
+.sblock{border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:var(--r-m);padding:.9rem 1.1rem;
+  background:linear-gradient(100deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+.sblock>header{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.6rem}
+.sblock .sn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--pc);color:var(--pc-ink);font-weight:900;font-size:.82rem}
+.sblock .st{color:var(--pc);font-size:.8rem;font-weight:700}
+.sblock h3{font-size:1rem;color:var(--cream);flex:1;min-width:120px}
+.sblock h3 small{display:block;font-weight:400;font-style:italic;color:var(--dim);font-size:.78rem}
+.sblock .rd{font-size:.7rem;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.sblock .jump{font-size:.72rem;padding:.28rem .7rem}
+.bi{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.bi .lang b{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pc);margin-bottom:.3rem}
+.bi .lang p{font-size:1.02rem;line-height:1.62;color:var(--cream)}
+.bi .lang.es b{color:var(--muted)}
+.bi .lang.es p{color:var(--muted)}
+.sblock .vis{margin-top:.6rem;padding-top:.55rem;border-top:1px dashed rgba(255,255,255,.14);font-size:.8rem;color:var(--dim);line-height:1.45}
+.sblock .vis b{color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:.64rem}
 
 /* ============ SHOT SCHOOL ============ */
 .shot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:.7rem}
@@ -356,9 +397,11 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
 .dsteps li::before{content:counter(s);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:900;
   background:var(--dc,var(--amber));color:#0A0E15}
 .say{padding:.7rem .85rem;border-radius:var(--r-m);background:linear-gradient(120deg,rgba(33,182,168,.14),rgba(255,183,3,.08));
-  border:1px solid rgba(33,182,168,.4);font-size:.92rem;line-height:1.5;color:var(--cream)}
+  border:1px solid rgba(33,182,168,.4);font-size:.92rem;line-height:1.55;color:var(--cream)}
 .say .lb{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:900;margin-bottom:3px}
 .say .en{display:block;margin-top:.45rem;padding-top:.45rem;border-top:1px dashed rgba(255,255,255,.16);color:var(--muted);font-style:italic;font-size:.86rem}
+.say.nar{background:linear-gradient(120deg,rgba(230,57,70,.14),rgba(255,183,3,.07));border-color:rgba(230,57,70,.45)}
+.say.nar .lb{color:#FF8A93}
 .avoid{display:flex;gap:.6rem;padding:.65rem .8rem;border-radius:var(--r-m);background:rgba(230,57,70,.12);border:1px dashed rgba(230,57,70,.5);
   font-size:.86rem;color:#FFD3D7;line-height:1.45}
 .dlinks{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -413,6 +456,9 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
   .brand b{display:none}.tools .sec{display:none}.steps{grid-template-columns:1fr}
   .inner{padding:1.4rem 1.1rem 2rem}.help-body{grid-template-columns:1fr}.dots{display:none}
   .visual{font-size:1.6rem;letter-spacing:.3rem}.topics.duo{grid-template-columns:1fr}
+  .bi{grid-template-columns:1fr}
+  .allhands{grid-template-columns:auto 1fr}
+  .allhands .go{grid-column:2;justify-self:start;margin-top:.4rem}
 }
 @media (max-width:620px){
   .topic{grid-template-columns:auto 1fr;gap:.7rem;padding:.65rem .8rem}
@@ -439,14 +485,16 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
   .inner{padding:6mm;max-width:none}
   .slide.active .stag>*{animation:none !important}
   h2.title,.hero h1{-webkit-text-fill-color:#14181F;color:#14181F;background:none}
-  .sub,.topic .tx span,.trow .ds,.box li em,.hero .lead,.hero .foot,.step p,.hint,.cat p,.cat .meta span,.sc p,.fr figcaption{color:#4A5568}
-  .topic,.trow,.box,.step,.fi,.stat,.note,.cat,.sc,.fact,.topic.spot{background:#F6F3EC !important;border-color:#D8D2C4 !important;color:#14181F}
-  .topic .tx b,.trow b,.box li,.step h3,.fi .nm,.cat h3,.sc h3,.fact{color:#14181F}
-  .box h4{color:#8A6100}.box.ethics h4{color:#8E1B24}.box.gear h4{color:#4C6B00}
+  .sub,.topic .tx span,.trow .ds,.box li em,.hero .lead,.hero .foot,.step p,.hint,.cat p,.cat .meta span,.sc p,.fr figcaption,
+  .bi .lang.es p,.sblock .vis,.allhands p{color:#4A5568}
+  .topic,.trow,.box,.step,.fi,.stat,.note,.cat,.sc,.fact,.topic.spot,.sblock,.allhands{background:#F6F3EC !important;border-color:#D8D2C4 !important;color:#14181F}
+  .topic .tx b,.trow b,.box li,.box li b,.step h3,.fi .nm,.cat h3,.sc h3,.fact,.sblock h3,.bi .lang p,.allhands h3{color:#14181F}
+  .box h4{color:#8A6100}.box.ethics h4{color:#8E1B24}.box.gear h4{color:#4C6B00}.box.run h4{color:#1B4F9C}
   .warn,.box.ethics{background:#FDECEE !important;color:#8E1B24;border-color:#E63946 !important}
-  .tag,.fbadge,.fchip,.bdg,.ub,.jump,.btn,.cat .purpose,.trow .how,.guidebtn,.sc .new{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tag,.fbadge,.fchip,.bdg,.ub,.jump,.btn,.cat .purpose,.trow .how,.guidebtn,.sc .new,.sblock .sn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ub,.jump{border-color:#C9C2B2 !important;color:#3A4453}
   .perf{opacity:.2}.fnav .lbl{color:#6B7280}
+  .script-tools{display:none !important}
 }
 </style>
 </head>
@@ -467,6 +515,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
   <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 11 6-3.5v9l-6-3.5z"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5H6a2 2 0 0 0-2 2v9.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
 </svg>
 
 <div class="fx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div><div class="vig"></div></div>
@@ -477,14 +526,16 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
     <button class="chip" data-goto="s1"    data-chip="start"  style="--c:var(--amber)"><span class="dot"></span>Start</button>
     <button class="chip" data-goto="s2"    data-chip="how"    style="--c:var(--blue)"><span class="dot"></span>How</button>
     <button class="chip" data-goto="cats"  data-chip="cats"   style="--c:var(--violet)"><span class="dot"></span>3 Categories</button>
-    <button class="chip" data-goto="index" data-chip="index"  style="--c:var(--magenta)"><span class="dot"></span>8 Formulas</button>
+    <button class="chip" data-goto="index" data-chip="index"  style="--c:var(--magenta)"><span class="dot"></span>9 Formulas</button>
     <button class="chip" data-goto="amenu" data-chip="a"      style="--c:var(--teal)"><span class="dot"></span>A Semilleros</button>
     <button class="chip" data-goto="AVES"  data-chip="aves"   style="--c:var(--acid)"><span class="dot"></span>🦜 Aves</button>
     <button class="chip" data-goto="bmenu" data-chip="b"      style="--c:var(--amber)"><span class="dot"></span>B Chinchiná</button>
     <button class="chip" data-goto="F8"    data-chip="world"  style="--c:var(--blue)"><span class="dot"></span>🌍 To the World</button>
     <button class="chip" data-goto="cmenu" data-chip="c"      style="--c:var(--magenta)"><span class="dot"></span>C Life + Fun</button>
+    <button class="chip" data-goto="F9"    data-chip="reh"    style="--c:var(--red)"><span class="dot"></span>🎬 All Hands</button>
+    <button class="chip" data-goto="SCRIPT" data-chip="reh"   style="--c:#FF8A93"><span class="dot"></span>🎙 Narration</button>
     <button class="chip" data-goto="shots" data-chip="shots"  style="--c:var(--acid)"><span class="dot"></span>Shot School</button>
-    <button class="chip" data-goto="s18"   data-chip="launch" style="--c:var(--teal)"><span class="dot"></span>Your Turn</button>
+    <button class="chip" data-goto="s20"   data-chip="launch" style="--c:var(--teal)"><span class="dot"></span>Your Turn</button>
   </nav>
   <div class="tools">
     <div class="seg" role="group" aria-label="Projection text size">
@@ -517,18 +568,18 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
       <p class="lead">🎬 Choose your project — then learn exactly how to shoot it.</p>
       <div class="stats">
         <div class="stat"><b>3</b><span>Categories</span></div>
-        <div class="stat"><b>19</b><span>Ideas</span></div>
-        <div class="stat"><b>8</b><span>Formulas</span></div>
-        <div class="stat"><b>16</b><span>Shot techniques</span></div>
-        <div class="stat"><b>50</b><span>Shot guides</span></div>
+        <div class="stat"><b>20</b><span>Ideas</span></div>
+        <div class="stat"><b>9</b><span>Formulas</span></div>
+        <div class="stat"><b>17</b><span>Shot techniques</span></div>
+        <div class="stat"><b>56</b><span>Shot guides</span></div>
       </div>
       <div class="cta-row">
-        <button class="btn solid" data-goto="cats">See the 3 categories <svg><use href="#i-arrow"/></svg></button>
+        <button class="btn hot" data-goto="F9">🎬 All-Hands Rehearsal <svg><use href="#i-arrow"/></svg></button>
+        <button class="btn solid" data-goto="cats">The 3 categories</button>
         <button class="btn acid" data-goto="AVES">🦜 Aves Field Kit</button>
-        <button class="btn line" data-goto="F8">🌍 Menfis to the World</button>
         <button class="btn line" data-goto="shots">🎥 Shot School</button>
       </div>
-      <p class="foot">From the robots in the lab to the warbler that winters in our schoolyard — and the whole world watching. 🚀</p>
+      <p class="foot">One film we all shoot together on Friday — and every team project that follows. 🚀</p>
       <div class="perf bottom"></div>
     </div>
   </section>
@@ -538,14 +589,15 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
     <div class="inner stag">
       <div class="kicker"><span class="tag ghost">Opening</span></div>
       <h2 class="title">📋 How It Works</h2>
-      <p class="sub">Topic → formula → shot-by-shot guide. Nothing is left to guessing.</p>
+      <p class="sub">Rehearse together → pick a team topic → open its formula → shoot it beat by beat.</p>
       <div class="steps">
-        <div class="step" style="--sc:var(--teal)"><span class="ic">🧠</span><h3>Step 1</h3><p>Pick a category: A, B or C, then one topic.</p></div>
-        <div class="step" style="--sc:var(--amber)"><span class="ic">🧪</span><h3>Step 2</h3><p>Open its formula: the beats and their timecodes.</p></div>
-        <div class="step" style="--sc:var(--magenta)"><span class="ic">🎥</span><h3>Step 3</h3><p>Click <b>“How to shoot”</b> on any beat for a framed example.</p></div>
+        <div class="step" style="--sc:var(--red)"><span class="ic">🎬</span><h3>Step 0</h3><p>Everyone shoots the all-hands film first. That is the rehearsal.</p></div>
+        <div class="step" style="--sc:var(--teal)"><span class="ic">🧠</span><h3>Step 1</h3><p>Then pick a category: A, B or C, and one topic.</p></div>
+        <div class="step" style="--sc:var(--magenta)"><span class="ic">🎥</span><h3>Step 2</h3><p>Click <b>“How to shoot”</b> on any beat for a framed example.</p></div>
       </div>
-      <button class="note green" data-goto="AVES">🦜 <span><b>New: Semillero de Aves.</b> Nine seedbeds now — and the birds need their own field kit, ethics rules and morning session.</span><span class="go">Open field kit →</span></button>
-      <button class="note" data-goto="F8">🌍 <span><b>New: Menfis to the World.</b> The two-minute English calling card that introduces our school to every country.</span><span class="go">Open F8 →</span></button>
+      <button class="note red" data-goto="F9">🎬 <span><b>New: the all-hands rehearsal.</b> Six scenes, 2:30, all eleven of us — and the footage goes out on Friday. A rehearsal with a real audience.</span><span class="go">Open F9 →</span></button>
+      <button class="note green" data-goto="AVES">🦜 <span><b>Semillero de Aves.</b> Nine seedbeds now — the birds need a field kit, ethics rules and a morning session.</span><span class="go">Field kit →</span></button>
+      <button class="note" data-goto="F8">🌍 <span><b>Menfis to the World.</b> The two-minute English calling card that introduces our school to every country.</span><span class="go">Open F8 →</span></button>
       <div class="warn">⚠️ RULE: Pick something you actually want to film!</div>
     </div>
   </section>
@@ -560,7 +612,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
         <button class="cat" data-goto="amenu" style="--c:var(--teal)">
           <div class="ltr">A</div><span class="purpose">Evergreen</span>
           <h3>Conoce Nuestros Semilleros</h3>
-          <p>Nine seedbeds, explained by the students who live them — including the new bird semillero out in the field.</p>
+          <p>Nine seedbeds, explained by the students who live them — including the bird semillero out in the field.</p>
           <div class="meta"><span>9 topics</span><span>F1 + Aves kit</span><span>2:30 each</span><span>Parents</span></div>
           <div class="open">Open menu →</div>
         </button>
@@ -579,16 +631,21 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
           <div class="open">Open menu →</div>
         </button>
       </div>
-      <p class="hint">19 topics · 8 formulas · 1 field kit · 50 shot-by-shot guides</p>
+      <button class="allhands" data-goto="F9">
+        <span class="big">🎬</span>
+        <span><h3>F9 · A Place to Learn, Grow and Discover</h3><p>The all-hands film. Not a team topic — all eleven of us shoot it together as the rehearsal exercise, and it opens the Friday show.</p></span>
+        <span class="go">Open F9 →</span>
+      </button>
+      <p class="hint">19 team topics + 1 all-hands film · 9 formulas · 1 field kit · 56 shot-by-shot guides</p>
     </div>
   </section>
 
   <!-- 4 · FORMULA INDEX -->
-  <section class="slide scroll" id="index" data-title="The Formula System" data-kicker="8 Recipes + Field Kit" data-group="Opening" data-chip="index" data-type="Menu">
+  <section class="slide scroll" id="index" data-title="The Formula System" data-kicker="9 Recipes + Field Kit" data-group="Opening" data-chip="index" data-type="Menu">
     <div class="inner stag">
       <div class="kicker"><span class="tag" style="--pc:var(--magenta);--pc-ink:#2A0016">Clickable Menu</span></div>
       <h2 class="title">🧪 The Formula System</h2>
-      <p class="sub">Eight recipes plus one field kit. <b>Click a card</b> — then click any beat for how to shoot it.</p>
+      <p class="sub">Nine recipes plus one field kit. <b>Click a card</b> — then click any beat for how to shoot it.</p>
       <div class="findex" id="findex"></div>
       <p class="hint">Press <kbd>H</kbd> on a formula slide to open its shot guide · <kbd>G</kbd> overview · <kbd>M</kbd> map</p>
     </div>
@@ -609,7 +666,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
         <button class="topic" data-goto="F1" data-formula="F1" data-topic="Artesanal"><span class="n">6</span><span class="tx"><b>Artesanal / Handmade ✂️</b><span>From a simple idea to a real product.</span></span><span class="fchip">F1 →</span></button>
         <button class="topic" data-goto="F1" data-formula="F1" data-topic="Biotecnología SENA"><span class="n">7</span><span class="tx"><b>Biotecnología SENA 🧪</b><span>The lab partnership. Real science, real certificate.</span></span><span class="fchip">F1 →</span></button>
         <button class="topic" data-goto="F1" data-formula="F1" data-topic="Culinaria"><span class="n">8</span><span class="tx"><b>Culinaria 🍳</b><span>The kitchen as a laboratory. Science you can eat.</span></span><span class="fchip">F1 →</span></button>
-        <button class="topic spot" data-goto="AVES" data-formula="F1" data-topic="Semillero de Aves"><span class="n">9</span><span class="tx"><b>Semillero de Aves 🦜<span class="star">NEW · FIELD KIT</span></b><span>Observation, identification and citizen science in the most bird-rich country on Earth. Needs a morning session, binoculars and its own ethics rules.</span></span><span class="fchip">F1 + Field Kit →</span></button>
+        <button class="topic spot" data-goto="AVES" data-formula="F1" data-topic="Semillero de Aves"><span class="n">9</span><span class="tx"><b>Semillero de Aves 🦜<span class="star">FIELD KIT</span></b><span>Observation, identification and citizen science in the most bird-rich country on Earth. Morning session, binoculars, its own ethics rules.</span></span><span class="fchip">F1 + Field Kit →</span></button>
       </div>
       <div class="note static" style="margin-top:.9rem">🎯 <span><b>CTA for every category A video:</b> “Discover at Menfis.” Same six beats, same order, every time.</span></div>
     </div>
@@ -640,7 +697,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
     </div>
   </section>
 
-  <!-- 7 · AVES FIELD KIT -->
+  <!-- 7 · AVES -->
   <section class="slide scroll" id="AVES" data-cat="a" data-title="🦜 Semillero de Aves · Field Kit" data-kicker="Category A · Field Kit" data-group="A · Semilleros" data-chip="aves" data-type="Field Kit">
     <div class="inner stag">
       <div class="fhead">
@@ -671,7 +728,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
             <li>🤫 <b>5:45</b> record 60s of clean dawn sound before anyone talks</li>
             <li>🔭 <b>6:00</b> observation walk — notebook first, camera second</li>
             <li>📱 <b>6:45</b> verify every ID in Merlin, log the list in eBird</li>
-            <li>🎤 <b>7:15</b> interviews in the field while the light is still soft</li>
+            <li>🎤 <b>7:15</b> interviews in the field while the light is soft</li>
           </ul></div>
           <div class="box"><h4>🎓 Techniques for this kit</h4><div class="techchips" data-techchips="AVES"></div></div>
           <div class="box rules"><h4>🌍 Why the world will watch this one</h4><ul>
@@ -701,7 +758,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
       <p class="sub">The flagship team. Built for local government, industry and the world beyond.</p>
       <div class="note static">🎧 <span><b>English audio + Spanish subtitles.</b> Every episode connects <b>industry ↔ region ↔ people</b>.</span></div>
       <div class="topics">
-        <button class="topic" data-goto="F8" data-formula="F8" data-topic="Menfis to the World"><span class="n">1</span><span class="tx"><b>Introducing Menfis to the World 🌍<span class="star">NEW · WORLD</span></b><span>Our two-minute English calling card: where we are, who we are, what we build.</span></span><span class="fchip">F8 →</span></button>
+        <button class="topic" data-goto="F8" data-formula="F8" data-topic="Menfis to the World"><span class="n">1</span><span class="tx"><b>Introducing Menfis to the World 🌍<span class="star">WORLD</span></b><span>Our two-minute English calling card: where we are, who we are, what we build.</span></span><span class="fchip">F8 →</span></button>
         <button class="topic" data-goto="F2" data-formula="F2" data-topic="Bilingual Tour Guides"><span class="n">2</span><span class="tx"><b>Bilingual Tour Guides 🗺️<span class="star">FLAGSHIP</span></b><span>Students guide in English: the town, its industry, its people.</span></span><span class="fchip">F2 →</span></button>
         <button class="topic" data-goto="F3" data-formula="F3" data-topic="Industry Next Door"><span class="n">3</span><span class="tx"><b>Industry Next Door 🏭</b><span>Visit a local factory. Smart questions, real numbers, real jobs.</span></span><span class="fchip">F3 →</span></button>
         <button class="topic" data-goto="F3" data-formula="F3" data-topic="Parents Association"><span class="n">4</span><span class="tx"><b>Parents Association 🤝</b><span>What do they really do? A real explainer.</span></span><span class="fchip">F3 →</span></button>
@@ -785,7 +842,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
     </div>
   </section>
 
-  <!-- 12 · F8 · WORLD -->
+  <!-- 12 · F8 -->
   <section class="slide scroll" id="F8" data-cat="b" data-title="F8 · Menfis to the World" data-kicker="Category B · Flagship Formula" data-group="B · Discover Chinchiná" data-chip="world" data-type="Formula" data-fname="Menfis to the World" data-dur="2:00">
     <div class="inner stag">
       <div class="fhead">
@@ -796,9 +853,9 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
       </div>
       <p class="sub">The calling card. English audio + Spanish subtitles · for viewers in the USA, UK, Canada, Australia and beyond.</p>
       <div class="facts">
-        <span class="fact" style="border-color:rgba(58,134,255,.4);background:rgba(58,134,255,.1)">🎯 <b style="color:var(--blue)">Three doors:</b> visit · partner · subscribe</span>
-        <span class="fact" style="border-color:rgba(58,134,255,.4);background:rgba(58,134,255,.1)">🗣️ <b style="color:var(--blue)">English</b> audio, Spanish subtitles</span>
-        <span class="fact" style="border-color:rgba(58,134,255,.4);background:rgba(58,134,255,.1)">🎬 <b style="color:var(--blue)">100%</b> our own footage</span>
+        <span class="fact blue">🎯 <b>Three doors:</b> visit · partner · subscribe</span>
+        <span class="fact blue">🗣️ <b>English</b> audio, Spanish subtitles</span>
+        <span class="fact blue">🎬 <b>100%</b> our own footage</span>
       </div>
       <div class="fgrid">
         <div class="timeline" data-timeline="F8"></div>
@@ -818,7 +875,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
             <li>✅ Two seconds of pure nature sound — no voice</li>
             <li>❌ NO stock footage. Everything is ours</li>
           </ul></div>
-          <button class="note green" data-goto="AVES" style="margin-bottom:0">🦜 <span>The bird shot in beat 4 comes from the <b>Aves field kit</b>.</span><span class="go">→</span></button>
+          <button class="note red" data-goto="F9" style="margin-bottom:0">🎬 <span>Shoot <b>F9 first</b> — its footage feeds this montage.</span><span class="go">→</span></button>
         </div>
       </div>
       <div class="fnav" data-fnav></div>
@@ -917,10 +974,92 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
     </div>
   </section>
 
-  <!-- 17 · SHOT SCHOOL -->
-  <section class="slide scroll" id="shots" data-title="Shot School · 16 Techniques" data-kicker="Craft · Clickable Library" data-group="Craft" data-chip="shots" data-type="Menu">
+  <!-- 17 · F9 · ALL HANDS -->
+  <section class="slide scroll" id="F9" data-cat="all" data-title="F9 · A Place to Learn, Grow and Discover" data-kicker="All Hands · Rehearsal + Friday" data-group="All Hands · Friday" data-chip="reh" data-type="Formula" data-fname="A Place to Learn, Grow and Discover" data-dur="2:30">
     <div class="inner stag">
-      <div class="kicker"><span class="tag" style="--pc:var(--acid);--pc-ink:#131A00">Shot School</span><span class="tag ghost">16 techniques</span></div>
+      <div class="fhead">
+        <span class="fbadge">F9</span>
+        <h2>🎬 A Place to Learn, Grow and Discover</h2>
+        <span class="dur mono">⏱ 2:30 · 6 scenes</span>
+        <button class="guidebtn" data-guide="F9">🎥 Scene-by-scene guide</button>
+        <button class="guidebtn" data-goto="SCRIPT" style="background:linear-gradient(100deg,var(--amber),#ffffff22);color:#1A1200">🎙 Narration EN / ES</button>
+      </div>
+      <p class="sub"><b class="hot">ALL HANDS.</b> Not a team topic — all eleven of us shoot this together. It is the rehearsal exercise <em>and</em> the film that opens Friday.</p>
+      <div class="facts">
+        <span class="fact red">👥 <b>11 students</b> · everyone on camera, everyone behind one</span>
+        <span class="fact red">🎙 <b>Two narrations</b> · English + Spanish</span>
+        <span class="fact red">📅 <b>Friday deliverable</b> · not a practice file</span>
+        <span class="fact red">🎬 <b>6 scenes</b> · 20s / 25s / 25s / 25s / 30s / 25s</span>
+      </div>
+      <div class="fgrid">
+        <div class="timeline" data-timeline="F9"></div>
+        <div>
+          <div class="box run"><h4>🔁 Rehearsal protocol · 2:00–5:00</h4><ul>
+            <li><b>2:00</b> Read-through out loud + walk all six locations. No cameras yet.</li>
+            <li><b>2:20</b> Assign roles, mark floor positions, confirm permissions.</li>
+            <li><b>2:40</b> SHOOT scenes 1–6. This footage is the real film.</li>
+            <li><b>3:40</b> Import to MEGA, assemble the rough cut in order.</li>
+            <li><b>4:10</b> Watch it once. Reshoot the two weakest scenes only.</li>
+            <li><b>4:35</b> Record narration in a quiet room, export, back up.</li>
+          </ul></div>
+          <div class="box"><h4>👥 All-hands roles · 11</h4><ul>
+            <li>🎙 <b>2 narrators</b> — one English, one Spanish</li>
+            <li>🎥 <b>3 camera crew</b> — rotate every scene</li>
+            <li>🎬 <b>2 director + timekeeper</b> — call action, watch the clock</li>
+            <li>📋 <b>2 continuity + permissions</b> — uniforms, backgrounds, consent</li>
+            <li>🏃 <b>2 runners</b> — bring classes, teams and families to their marks</li>
+            <li>🔁 Swap once mid-shoot so all eleven hold a camera</li>
+          </ul></div>
+          <div class="box"><h4>🎓 Techniques in this recipe</h4><div class="techchips" data-techchips="F9"></div></div>
+          <div class="box ethics"><h4>🚫 Non-negotiable on this shoot</h4><ul>
+            <li>❌ Never ask a teacher to stop teaching for a shot</li>
+            <li>❌ No student on screen without a signed consent</li>
+            <li>❌ Pool: film from the deck only, staff present, never at the water’s edge</li>
+            <li>✅ Narration recorded AFTER the shoot, in a quiet room</li>
+            <li>✅ Every scene needs at least one close-up</li>
+          </ul></div>
+          <div class="box rules"><h4>📅 Friday checklist</h4><ul>
+            <li>✅ 6 scenes assembled, 2:30 total, 1080p export</li>
+            <li>✅ EN narration cut + ES narration cut</li>
+            <li>✅ Subtitles verified, one warm grade, one music track</li>
+            <li>✅ MEGA upload + unlisted link for review by Thursday</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="fnav">
+        <span class="lbl">All hands</span>
+        <button class="ub" data-goto="SCRIPT" style="--uc:var(--red)"><i></i>🎙 Full narration EN / ES</button>
+        <button class="ub" data-shot="action" style="--uc:var(--blue)"><i></i>🏃 Action &amp; Sports</button>
+        <button class="ub" data-goto="F8" style="--uc:var(--amber)"><i></i>Feeds F8 · Menfis to the World</button>
+        <span class="spacer"></span>
+        <button class="jump" data-guide="F9">🎥 Scene guide</button>
+        <button class="jump" data-goto="SCRIPT">🎙 Read the script</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 · NARRATION SCRIPT -->
+  <section class="slide scroll" id="SCRIPT" data-cat="all" data-title="🎙 Narration Script · EN + ES" data-kicker="All Hands · Read exactly as written" data-group="All Hands · Friday" data-chip="reh" data-type="Script">
+    <div class="inner stag">
+      <div class="kicker"><span class="tag">F9 · All Hands</span><span class="tag ghost">Narration · EN + ES</span></div>
+      <h2 class="title">🎙 A Place to Learn, Grow and Discover</h2>
+      <p class="sub">Read at <b>130–140 words per minute</b>. Pause at every scene change. Leave room for natural sound — do not fill every second.</p>
+      <div class="script-tools">
+        <button class="btn line" data-action="copyscript" data-lang="en"><svg><use href="#i-copy"/></svg>Copy English</button>
+        <button class="btn line" data-action="copyscript" data-lang="es"><svg><use href="#i-copy"/></svg>Copy Spanish</button>
+        <button class="btn hot" data-action="copyscript" data-lang="both"><svg><use href="#i-copy"/></svg>Copy both</button>
+        <button class="btn line" data-action="size" data-size="l">A+ Projector text</button>
+        <button class="btn line" data-goto="F9">← Back to F9</button>
+      </div>
+      <div class="script-grid" id="scriptGrid"></div>
+      <p class="hint" id="scriptStats">—</p>
+    </div>
+  </section>
+
+  <!-- 19 · SHOT SCHOOL -->
+  <section class="slide scroll" id="shots" data-title="Shot School · 17 Techniques" data-kicker="Craft · Clickable Library" data-group="Craft" data-chip="shots" data-type="Menu">
+    <div class="inner stag">
+      <div class="kicker"><span class="tag" style="--pc:var(--acid);--pc-ink:#131A00">Shot School</span><span class="tag ghost">17 techniques</span></div>
       <h2 class="title">🎓 How to Shoot Anything</h2>
       <p class="sub">Every link opens a three-frame storyboard, the camera recipe, an example and the mistake to avoid.</p>
       <div class="shot-grid" id="shotGrid"></div>
@@ -928,22 +1067,23 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
     </div>
   </section>
 
-  <!-- 18 · YOUR TURN -->
-  <section class="slide scroll" id="s18" data-title="Your Turn!" data-kicker="Launch" data-group="Launch" data-chip="launch" data-type="Info">
+  <!-- 20 · YOUR TURN -->
+  <section class="slide scroll" id="s20" data-title="Your Turn!" data-kicker="Launch" data-group="Launch" data-chip="launch" data-type="Info">
     <div class="inner final stag">
       <div class="perf"></div>
       <h2 class="title">Your Turn! 🚀</h2>
       <div class="big">📋</div>
       <div class="topics">
+        <button class="topic" data-goto="F9"><span class="n">0</span><span class="tx"><b>Shoot the all-hands film 🎬</b><span>Six scenes together. That is the rehearsal — and Friday’s opener.</span></span><span class="fchip">F9 →</span></button>
         <div class="topic" style="cursor:default"><span class="n">1</span><span class="tx"><b>Form your crew 👥</b><span>Maximum four students.</span></span></div>
         <button class="topic" data-goto="cats"><span class="n">2</span><span class="tx"><b>Pick a category 🎯</b><span>A Semilleros · B Chinchiná · C Life + Fun.</span></span><span class="fchip">A B C →</span></button>
-        <button class="topic" data-goto="index"><span class="n">3</span><span class="tx"><b>Grab your FORMULA 🧪</b><span>Eight recipes, every beat with a “How to shoot” link.</span></span><span class="fchip">F1–F8 →</span></button>
-        <button class="topic" data-goto="shots"><span class="n">4</span><span class="tx"><b>Learn your shots 🎓</b><span>Sixteen techniques with framed examples.</span></span><span class="fchip">Shot School →</span></button>
+        <button class="topic" data-goto="index"><span class="n">3</span><span class="tx"><b>Grab your FORMULA 🧪</b><span>Nine recipes, every beat with a “How to shoot” link.</span></span><span class="fchip">F1–F9 →</span></button>
+        <button class="topic" data-goto="shots"><span class="n">4</span><span class="tx"><b>Learn your shots 🎓</b><span>Seventeen techniques with framed examples.</span></span><span class="fchip">Shot School →</span></button>
         <div class="topic" style="cursor:default"><span class="n">5</span><span class="tx"><b>Let’s make some movie magic 🎬✨</b><span>Friday, the world is watching.</span></span></div>
       </div>
       <div class="cta-row">
+        <button class="btn hot" data-goto="F9">🎬 Start with the all-hands film</button>
         <button class="btn solid" data-goto="cats">Choose a category <svg><use href="#i-arrow"/></svg></button>
-        <button class="btn acid" data-goto="AVES">🦜 Aves Field Kit</button>
         <button class="btn line" data-action="copy">Copy deck link</button>
         <button class="btn line" data-action="print">Print / PDF</button>
       </div>
@@ -958,7 +1098,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
   <button class="navbtn" id="next" data-action="next" aria-label="Next slide"><svg><use href="#i-right"/></svg></button>
   <div class="now"><div class="k" id="nowK">Opening</div><div class="t" id="nowT">Menfis MediaLab</div></div>
   <div class="dots" id="dots" role="tablist" aria-label="Slide dots"></div>
-  <div class="count mono"><b id="cur">01</b> / <span id="tot">18</span></div>
+  <div class="count mono"><b id="cur">01</b> / <span id="tot">20</span></div>
 </footer>
 
 <div class="scrim" id="scrim" data-action="close"></div>
@@ -1027,7 +1167,7 @@ h2.title{font-size:clamp(1.55rem,3.1vw,2.5rem);font-weight:900;letter-spacing:-.
 var $=function(s,c){return (c||document).querySelector(s);};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
 
-/* ================= SHOT TECHNIQUE LIBRARY · 16 ================= */
+/* ================= SHOT TECHNIQUE LIBRARY · 17 ================= */
 var SHOTS={
  wide:{n:"Establishing Wide",em:"🏞️",c:"var(--teal)",p:"Show where we are before anyone speaks.",
    framing:"Whole space. Subject small. Include one landmark or sign.",move:"Locked off. Hold 5 seconds before you cut.",
@@ -1125,7 +1265,7 @@ var SHOTS={
    avoid:"Glare, or a 1-second flash nobody can read.",
    q:"filming+documents+insert+shot+readable+no+glare",
    frames:[["doc","Straight on"],["doc2","No glare"],["hold","Hold 5 seconds"]]},
- bird:{n:"Wildlife & Bird Shot",em:"🦜",c:"var(--acid)",isNew:true,p:"Film a wild bird without disturbing it — or film the watcher instead.",
+ bird:{n:"Wildlife & Bird Shot",em:"🦜",c:"var(--acid)",p:"Film a wild bird without disturbing it — or film the watcher instead.",
    framing:"Habitat wide with the bird small, or the student watching. Never a fake close-up.",
    move:"Locked. Let the bird move; you don’t.",
    audio:"The bird’s own song IS the shot. No talking, no playback.",
@@ -1135,7 +1275,7 @@ var SHOTS={
    avoid:"Playing calls to lure birds, using flash, or approaching a nest. Never.",
    q:"how+to+film+birds+through+binoculars+phone+birdwatching+ethics",
    frames:[["bird","Keep your distance"],["bird2","Through binoculars"],["flight","60fps for flight"]]},
- soundscape:{n:"Nature Soundscape",em:"🌿",c:"var(--teal)",isNew:true,p:"Sixty clean seconds of a place, with nobody talking.",
+ soundscape:{n:"Nature Soundscape",em:"🌿",c:"var(--teal)",p:"Sixty clean seconds of a place, with nobody talking.",
    framing:"Static wide of the habitat while the audio does all the work.",
    move:"None at all. Lock it and step back.",
    audio:"Phone pointed at the habitat, wind shielded by your body, 60 seconds minimum.",
@@ -1145,7 +1285,7 @@ var SHOTS={
    avoid:"Someone whispering “is it recording?” at second twelve. It ruins the take.",
    q:"record+nature+ambience+dawn+chorus+smartphone+field+recording",
    frames:[["habitat","Face the habitat"],["wave","Record 60 seconds"],["mute","Silence the crew"]]},
- montage:{n:"Flagship Montage",em:"✨",c:"var(--magenta)",isNew:true,p:"Eight shots, one rhythm, one feeling.",
+ montage:{n:"Flagship Montage",em:"✨",c:"var(--magenta)",p:"Eight shots, one rhythm, one feeling.",
    framing:"Alternate wide and close so the eye never gets bored.",
    move:"Static clips cut fast; one slow push maximum.",
    audio:"One track from the YouTube Audio Library. Cut on its beat.",
@@ -1155,7 +1295,7 @@ var SHOTS={
    avoid:"Eight different colour temperatures. It reads as eight different videos.",
    q:"how+to+edit+a+montage+on+the+beat+capcut+school+promo",
    frames:[["cut","Cut on the beat"],["grade","One warm grade"],["hold","Hold the last frame"]]},
- map:{n:"Map & Place Graphic",em:"🗺️",c:"var(--blue)",isNew:true,p:"Put us on the world map in four seconds.",
+ map:{n:"Map & Place Graphic",em:"🗺️",c:"var(--blue)",p:"Put us on the world map in four seconds.",
    framing:"Printed map or screen, flat and straight on, one label only.",
    move:"Slow push in, or three static sizes cut together.",
    audio:"Voiceover names the place; one soft whoosh per zoom.",
@@ -1164,11 +1304,21 @@ var SHOTS={
    ex:"World → Colombia → a dot in Caldas labelled CHINCHINÁ.",
    avoid:"Six place names at once. One dot, one name.",
    q:"map+zoom+animation+capcut+location+intro+tutorial",
-   frames:[["map","One dot, one label"],["map2","Zoom in three steps"],["hold","Hold 4 seconds"]]}
+   frames:[["map","One dot, one label"],["map2","Zoom in three steps"],["hold","Hold 4 seconds"]]},
+ action:{n:"Action & Sports",em:"🏃",c:"var(--red)",isNew:true,p:"Movement, effort and reaction — sport, swim, chess and play.",
+   framing:"Wide enough for the whole body and the space; then a tight reaction.",
+   move:"Plant your feet and pan slowly. Never chase the action.",
+   audio:"Keep the real sound: ball, whistle, water, applause. No talking over it.",
+   light:"Outdoors: sun behind you. Pool: shoot across the light, not into the glare.",
+   steps:["Pick a spot, plant both feet, and pan slowly as they pass.","Shoot 60fps for the peak moment; slow it to 50% in CapCut.","Always grab the reaction after: the smile, the high-five, the sigh."],
+   ex:"A free kick at 60fps, then the striker’s face; a chess hand hovering, then the clock.",
+   avoid:"Chasing the ball with the camera. And never film at the pool edge without staff present.",
+   q:"how+to+film+school+sports+action+slow+motion+phone",
+   frames:[["action","Plant feet, pan slowly"],["action2","60fps peak moment"],["fail2","Catch the reaction"]]}
 };
-var SHOT_ORDER=["wide","medium","close","hands","walk","interview","voxpop","anchor","fail","hero","process","evidence","bird","soundscape","montage","map"];
+var SHOT_ORDER=["wide","medium","close","hands","walk","interview","voxpop","anchor","fail","hero","process","evidence","bird","soundscape","montage","map","action"];
 
-/* ================= BEAT GUIDES · 50 ================= */
+/* ================= BEAT GUIDES · 56 ================= */
 var BEATS={
 F1:[
  {t:"0:00",n:"Hook",d:"A crazy or interesting question that stops the scroll.",
@@ -1428,7 +1578,56 @@ F8:[
   g:"Give three different viewers three different doors.",
   s:["hero","map"],es:"Ven a visitarnos. Escríbenos. Suscríbete.",en:"Come and visit. Write to us. Subscribe.",
   st:["Group wave in front of the school sign.","Three lines of on-screen text: VISIT · PARTNER · SUBSCRIBE.","Hold the final frame four full seconds."],
-  av:"Contact details that flash too fast to read."}]
+  av:"Contact details that flash too fast to read."}],
+F9:[
+ {t:"0:00–0:20",n:"Scene 1 · Opening",d:"Exterior, entrance, school sign, students arriving.",
+  g:"Establish the place in twenty seconds. A viewer who has never seen Menfis must know exactly where they are.",
+  s:["wide","walk","medium"],
+  v:["Exterior wide of the whole building","Entrance and institutional sign, readable","Students arriving, walking in","One close-up: backpack, badge or hand on the gate"],
+  en:"Welcome to Colegio Menfis! A place where education goes beyond the classroom. A place where students discover their talents, develop new skills, and prepare for the future.",
+  es:"¡Bienvenidos al Colegio Menfis! Un lugar donde la educación va más allá del salón de clases. Un lugar donde los estudiantes descubren sus talentos, desarrollan nuevas habilidades y se preparan para el futuro.",
+  st:["Lock the widest shot of the building; hold it 5 full seconds.","Film the sign straight on so it is readable — no glare, no tilt.","Shoot arrivals from the side as they walk in, then one close-up."],
+  av:"A shaky opening pan. This is the first frame of the whole film — plant your feet."},
+ {t:"0:20–0:45",n:"Scene 2 · Learning",d:"Class, teachers explaining, teamwork, notebooks and computers.",
+  g:"Show that real learning is happening. Observe it — never stage it.",
+  s:["close","wide","hands"],
+  v:["Students in class, listening","Teacher explaining, filmed from the doorway","Two or three students working together","Close-up: notebook and pen","Close-up: computer screen, no glare"],
+  en:"At Colegio Menfis, we believe every student has the potential to achieve great things. Our learning environment encourages curiosity, creativity, critical thinking, and collaboration.",
+  es:"En el Colegio Menfis creemos que cada estudiante tiene el potencial para alcanzar grandes metas. Nuestro ambiente de aprendizaje promueve la curiosidad, la creatividad, el pensamiento crítico y la colaboración.",
+  st:["Enter silently and film from the doorway — do not interrupt.","Get one wide of the room, then move in for three close-ups.","Ask the teacher beforehand which moment to wait for."],
+  av:"Asking a teacher to stop teaching so you can get a better angle."},
+ {t:"0:45–1:10",n:"Scene 3 · Learning by Doing",d:"English lessons, gardening, technology, practical projects.",
+  g:"This is the proof beat. Hands, soil, screens and finished things — not people describing them.",
+  s:["hands","process","close"],
+  v:["English lesson in action, students speaking","Gardening: hands in soil, seedlings","Computer activity, screen and hands","A practical project being assembled"],
+  en:"We believe that learning happens everywhere. Through languages, technology, hands-on activities, and real-world experiences, students connect what they learn with the world around them.",
+  es:"Creemos que el aprendizaje ocurre en todas partes. A través de los idiomas, la tecnología, las actividades prácticas y las experiencias reales, nuestros estudiantes conectan lo que aprenden con el mundo que los rodea.",
+  st:["Four activities, one matched shot each, 6 seconds per activity.","Hands and tools in close-up for every activity.","Keep the real sound: soil, keyboard, English voices."],
+  av:"Four wide shots in a row. The hands are what make it believable."},
+ {t:"1:10–1:35",n:"Scene 4 · Beyond the Classroom",d:"Sports, swimming, chess, football, outdoor life.",
+  g:"Energy and confidence. Movement, effort, and the reaction right after it.",
+  s:["action","close","hero"],
+  v:["Sports wide, whole body in frame","Swimming — from the deck only, staff present","Chess: hand hovering, piece, clock","Football action at 60fps","Students interacting outdoors, candid"],
+  en:"Education is also about discovering interests, building confidence, and learning to work as a team. Our extracurricular activities give students opportunities to explore, participate, and grow.",
+  es:"La educación también consiste en descubrir intereses, fortalecer la confianza y aprender a trabajar en equipo. Nuestras actividades extracurriculares ofrecen oportunidades para explorar, participar y crecer.",
+  st:["Plant your feet and pan slowly — never chase the ball.","Shoot the peak moment at 60fps, then the reaction immediately.","Pool: from the deck, staff present, phone strap on your wrist."],
+  av:"Filming at the water’s edge, or chasing the action with the camera."},
+ {t:"1:35–2:05",n:"Scene 5 · Our Community",d:"Teachers with students, families, events, students helping.",
+  g:"The longest scene and the warmest. This is where a parent decides they trust us.",
+  s:["interview","hero","voxpop"],
+  v:["A teacher with students — a real, warm moment","Families at a school event","Students helping each other","Candid group interaction, no posing"],
+  en:"A strong school is built by a strong community. At Colegio Menfis, teachers, families, and students work together to create a supportive environment where everyone can contribute and belong.",
+  es:"Una gran institución educativa se construye con una gran comunidad. En el Colegio Menfis, profesores, familias y estudiantes trabajan juntos para crear un entorno de apoyo donde todos pueden aportar y sentirse parte de algo.",
+  st:["Film the small gestures: a hand on a shoulder, a shared laugh.","Check consent for every adult and every family member in frame.","Stay far enough to be unnoticed, close enough for clean audio."],
+  av:"Posed group smiles. Wait for the real moment — it always comes."},
+ {t:"2:05–2:30",n:"Scene 6 · Closing",d:"Smiles to camera, group shot, school logo.",
+  g:"Land the invitation. Everyone together, then the name, then silence.",
+  s:["hero","close","wide"],
+  v:["Students smiling directly to camera","The full group shot","School logo, held 5 seconds"],
+  en:"At Colegio Menfis, every day is an opportunity to learn something new, discover who you are, and shape your future. Colegio Menfis. Learn, grow, and discover. We look forward to welcoming you!",
+  es:"En el Colegio Menfis, cada día es una oportunidad para aprender algo nuevo, descubrir quiénes somos y construir nuestro futuro. Colegio Menfis. Aprende, crece y descubre. ¡Esperamos darte la bienvenida!",
+  st:["Line everyone up with the school sign or logo behind.","Count 3-2-1 so the smiles land together; hold 3 seconds after.","End on the logo, static, five full seconds, music resolving."],
+  av:"Cutting the instant the line ends. Hold the tail — the editor needs it."}]
 };
 
 /* ================= STORYBOARD SVG ================= */
@@ -1457,21 +1656,21 @@ function P(k){
   case "fail":return '<g transform="rotate(24 80 52)"><circle cx="80" cy="34" r="11" fill="'+C.rd+'"/><path d="M64 46h32v26H64z" fill="'+C.rd+'"/></g><path d="M28 30q10 8 4 18M132 30q-10 8-4 18" stroke="'+C.mu+'" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="20" y="72" width="120" height="6" rx="3" fill="#1D2939"/>';
   case "fail2":return '<circle cx="40" cy="40" r="10" fill="'+C.sub+'"/><circle cx="80" cy="36" r="10" fill="'+C.sub+'"/><circle cx="120" cy="40" r="10" fill="'+C.sub+'"/><path d="M32 52q8 10 16 0M72 48q8 10 16 0M112 52q8 10 16 0" stroke="'+C.sub+'" stroke-width="4" fill="none" stroke-linecap="round"/><text x="80" y="80" font-size="11" fill="'+C.ac+'" text-anchor="middle" font-family="sans-serif" font-weight="700">HA!</text>';
   case "group":return '<circle cx="46" cy="38" r="10" fill="'+C.sub+'"/><circle cx="80" cy="32" r="10" fill="'+C.sub+'"/><circle cx="114" cy="38" r="10" fill="'+C.sub+'"/><path d="M30 90V62a16 16 0 0 1 32 0v28ZM64 90V56a16 16 0 0 1 32 0v34ZM98 90V62a16 16 0 0 1 32 0v28Z" fill="'+C.sub+'"/><rect x="46" y="8" width="68" height="14" rx="3" fill="'+C.te+'" opacity=".3" stroke="'+C.te+'"/>';
-  case "wave":return '<circle cx="80" cy="34" r="12" fill="'+C.sub+'"/><path d="M60 90V62a20 20 0 0 1 40 0v28Z" fill="'+C.sub+'"/><path d="M100 58l16-22" stroke="'+C.sub+'" stroke-width="7" stroke-linecap="round"/><path d="M118 26q8-4 10 4M124 20q10-2 10 8" stroke="'+C.ac+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
   case "screen":return '<rect x="26" y="18" width="108" height="56" rx="5" fill="#141C2B" stroke="'+C.bl+'"/><path d="M38 32h44M38 42h64M38 52h30M38 62h52" stroke="'+C.bl+'" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="60" y="74" width="40" height="6" rx="3" fill="#1D2939"/>';
   case "hero2":return '<circle cx="80" cy="30" r="13" fill="'+C.ac+'"/><path d="M58 90V60a22 22 0 0 1 44 0v30Z" fill="'+C.ac+'"/><path d="M104 52l14-14M118 38l-2 10M118 38l-10 2" stroke="'+C.ac+'" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M34 24l6 6M40 24l-6 6" stroke="'+C.sub+'" stroke-width="2" stroke-linecap="round"/>';
   case "doc":return '<rect x="44" y="12" width="72" height="66" rx="4" fill="#F4F1E8"/><path d="M54 26h52M54 36h44M54 46h50" stroke="#8A93A3" stroke-width="3" stroke-linecap="round"/><text x="80" y="68" font-size="13" fill="#14181F" text-anchor="middle" font-family="sans-serif" font-weight="700">1.200</text>';
   case "doc2":return '<rect x="44" y="12" width="72" height="66" rx="4" fill="#F4F1E8"/><path d="M0 0l40 30" stroke="'+C.sub+'" stroke-width="2" opacity=".5"/><path d="M56 24h48M56 36h40" stroke="#8A93A3" stroke-width="3" stroke-linecap="round"/><path d="M112 16l14-10" stroke="'+C.rd+'" stroke-width="2" stroke-linecap="round"/><path d="M120 10l8 4-4 8" stroke="'+C.rd+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
-  case "bird":return '<path d="M8 70h144" stroke="#4A3B28" stroke-width="5" stroke-linecap="round"/><ellipse cx="92" cy="48" rx="21" ry="14" fill="'+C.fo+'"/><circle cx="70" cy="38" r="10" fill="'+C.fo+'"/><path d="M60 36l-13 4 13 5z" fill="'+C.sub+'"/><circle cx="67" cy="36" r="2.4" fill="#0E1622"/><path d="M110 44l26-9-20 18z" fill="'+C.fo+'"/><path d="M84 62v8M98 62v8" stroke="'+C.sub+'" stroke-width="2.6" stroke-linecap="round"/><path d="M86 44q10 4 16 0" stroke="#0E1622" stroke-width="2" fill="none" opacity=".45"/><path d="M14 20h26" stroke="'+C.mu+'" stroke-width="1.5" stroke-dasharray="3 3"/><text x="27" y="14" font-size="8" fill="'+C.mu+'" text-anchor="middle" font-family="sans-serif">20 m</text>';
+  case "bird":return '<path d="M8 70h144" stroke="#4A3B28" stroke-width="5" stroke-linecap="round"/><ellipse cx="92" cy="48" rx="21" ry="14" fill="'+C.fo+'"/><circle cx="70" cy="38" r="10" fill="'+C.fo+'"/><path d="M60 36l-13 4 13 5z" fill="'+C.sub+'"/><circle cx="67" cy="36" r="2.4" fill="#0E1622"/><path d="M110 44l26-9-20 18z" fill="'+C.fo+'"/><path d="M84 62v8M98 62v8" stroke="'+C.sub+'" stroke-width="2.6" stroke-linecap="round"/><path d="M14 20h26" stroke="'+C.mu+'" stroke-width="1.5" stroke-dasharray="3 3"/><text x="27" y="14" font-size="8" fill="'+C.mu+'" text-anchor="middle" font-family="sans-serif">20 m</text>';
   case "bird2":return '<rect width="160" height="90" fill="#05080D"/><circle cx="60" cy="45" r="33" fill="#16281E"/><circle cx="100" cy="45" r="33" fill="#16281E"/><path d="M22 62q40-14 78-2t58-6" stroke="#24422F" stroke-width="6" fill="none"/><ellipse cx="84" cy="44" rx="12" ry="8" fill="'+C.fo+'"/><circle cx="72" cy="38" r="6" fill="'+C.fo+'"/><path d="M66 37l-8 3 8 3z" fill="'+C.sub+'"/><circle cx="70" cy="37" r="1.6" fill="#05080D"/><path d="M94 42l14-5-11 10z" fill="'+C.fo+'"/><circle cx="60" cy="45" r="33" fill="none" stroke="#05080D" stroke-width="4"/><circle cx="100" cy="45" r="33" fill="none" stroke="#05080D" stroke-width="4"/>';
   case "flight":return '<path d="M18 58q22-16 44-10" stroke="'+C.mu+'" stroke-width="2" fill="none" stroke-dasharray="5 5" opacity=".7"/><path d="M34 68q22-16 44-10" stroke="'+C.mu+'" stroke-width="2" fill="none" stroke-dasharray="5 5" opacity=".4"/><path d="M98 40q10-17 22-6M98 42q10 16 22 6" stroke="'+C.fo+'" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="98" cy="44" rx="12" ry="7" fill="'+C.fo+'"/><circle cx="88" cy="40" r="6" fill="'+C.fo+'"/><path d="M82 39l-8 3 8 3z" fill="'+C.sub+'"/><text x="80" y="84" font-size="10" fill="'+C.ac+'" text-anchor="middle" font-family="sans-serif" font-weight="700">60 fps</text>';
   case "habitat":return '<rect width="160" height="90" fill="#0F1A16"/><circle cx="128" cy="24" r="12" fill="'+C.sub+'" opacity=".28"/><path d="M0 52q34-22 70-6t90-16v60H0z" fill="#1B3326"/><path d="M0 70q46-16 88 2t72-8v26H0z" fill="#24422F"/><path d="M22 70l8-16 8 16zM46 74l7-14 7 14zM120 72l8-16 8 16z" fill="#2F5540"/><path d="M0 84h160" stroke="#3A6B4E" stroke-width="2"/>';
-  case "wave":return '<rect width="160" height="90" fill="#0F1A16"/>';
   case "mute":return '<circle cx="80" cy="42" r="23" fill="none" stroke="'+C.rd+'" stroke-width="3"/><path d="M63 25l34 34" stroke="'+C.rd+'" stroke-width="3" stroke-linecap="round"/><path d="M70 36h8l10-8v28l-10-8h-8z" fill="'+C.mu+'"/><text x="80" y="82" font-size="10" fill="'+C.rd+'" text-anchor="middle" font-family="sans-serif" font-weight="700">SILENCE</text>';
   case "cut":return '<rect width="160" height="90" fill="#141C2B"/><rect x="12" y="30" width="26" height="30" rx="3" fill="'+C.mg+'"/><rect x="42" y="30" width="18" height="30" rx="3" fill="'+C.sub+'"/><rect x="64" y="30" width="26" height="30" rx="3" fill="'+C.te+'"/><rect x="94" y="30" width="18" height="30" rx="3" fill="'+C.bl+'"/><rect x="116" y="30" width="30" height="30" rx="3" fill="'+C.mg+'"/><path d="M12 70h134" stroke="'+C.ln+'"/><g fill="'+C.ac+'"><circle cx="25" cy="70" r="3"/><circle cx="51" cy="70" r="3"/><circle cx="77" cy="70" r="3"/><circle cx="103" cy="70" r="3"/><circle cx="131" cy="70" r="3"/></g><text x="80" y="20" font-size="9" fill="'+C.ac+'" text-anchor="middle" font-family="sans-serif">cut on the beat</text>';
   case "grade":return '<rect width="80" height="90" fill="#2A1F14"/><rect x="80" width="80" height="90" fill="#141F2A"/><circle cx="40" cy="40" r="14" fill="'+C.sub+'"/><circle cx="120" cy="40" r="14" fill="'+C.bl+'"/><path d="M80 0v90" stroke="#F4F1E8" stroke-width="2" stroke-dasharray="4 4"/><text x="40" y="78" font-size="9" fill="'+C.sub+'" text-anchor="middle" font-family="sans-serif">WARM</text><text x="120" y="78" font-size="9" fill="'+C.bl+'" text-anchor="middle" font-family="sans-serif">COLD</text>';
   case "map":return '<rect width="160" height="90" fill="#0F1622"/><path d="M0 22h160M0 45h160M0 68h160M40 0v90M80 0v90M120 0v90" stroke="'+C.ln+'" opacity=".6"/><path d="M62 24q18-6 26 8t-4 26q-12 12-24 4t-6-24z" fill="#1D2939" stroke="'+C.bl+'"/><circle cx="76" cy="46" r="5" fill="'+C.rd+'"/><circle cx="76" cy="46" r="11" fill="none" stroke="'+C.rd+'" stroke-width="1.6" opacity=".7"/><circle cx="76" cy="46" r="18" fill="none" stroke="'+C.rd+'" stroke-width="1.2" opacity=".35"/><text x="116" y="50" font-size="9" fill="'+C.sub+'" text-anchor="middle" font-family="sans-serif" font-weight="700">CHINCHINÁ</text>';
   case "map2":return '<rect width="160" height="90" fill="#0F1622"/><rect x="8" y="16" width="42" height="58" rx="4" fill="none" stroke="'+C.mu+'"/><text x="29" y="48" font-size="8" fill="'+C.mu+'" text-anchor="middle" font-family="sans-serif">WORLD</text><rect x="58" y="22" width="42" height="46" rx="4" fill="none" stroke="'+C.bl+'"/><text x="79" y="48" font-size="7.5" fill="'+C.bl+'" text-anchor="middle" font-family="sans-serif">COLOMBIA</text><rect x="108" y="28" width="44" height="34" rx="4" fill="none" stroke="'+C.sub+'"/><circle cx="130" cy="45" r="4" fill="'+C.rd+'"/><text x="130" y="74" font-size="7.5" fill="'+C.sub+'" text-anchor="middle" font-family="sans-serif">CHINCHINÁ</text><path d="M50 45h6M100 45h6" stroke="'+C.ac+'" stroke-width="2" stroke-linecap="round"/>';
+  case "action":return '<rect x="0" y="70" width="160" height="20" fill="#16202F"/><circle cx="72" cy="26" r="10" fill="'+C.rd+'"/><path d="M62 38h20v22H62z" fill="'+C.rd+'"/><path d="M64 60l-12 16M80 60l14 14" stroke="'+C.rd+'" stroke-width="6" stroke-linecap="round"/><path d="M60 44l-16-6M84 44l16-8" stroke="'+C.rd+'" stroke-width="5" stroke-linecap="round"/><path d="M108 20q22 12 22 30" stroke="'+C.ac+'" stroke-width="2" fill="none" stroke-dasharray="4 4"/><path d="M130 50l-5-8 9 1z" fill="'+C.ac+'"/><circle cx="24" cy="80" r="3" fill="'+C.mu+'"/><circle cx="34" cy="80" r="3" fill="'+C.mu+'"/>';
+  case "action2":return '<path d="M10 62q26-10 52-14" stroke="'+C.mu+'" stroke-width="2" fill="none" stroke-dasharray="5 5" opacity=".6"/><circle cx="88" cy="42" r="13" fill="none" stroke="'+C.sub+'" stroke-width="3"/><path d="M78 36l20 12M98 36l-20 12" stroke="'+C.sub+'" stroke-width="2" opacity=".7"/><path d="M104 34q18-6 30 4" stroke="'+C.ac+'" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M134 38l-8-5 1 9z" fill="'+C.ac+'"/><text x="80" y="82" font-size="10" fill="'+C.ac+'" text-anchor="middle" font-family="sans-serif" font-weight="700">60 fps</text>';
   default:return '<circle cx="80" cy="45" r="16" fill="'+C.sub+'"/>';
  }
 }
@@ -1494,14 +1693,20 @@ function boardForBeat(b){
  return b.s.slice(0,3).map(function(id){return frame(SHOTS[id].frames[0][0],SHOTS[id].em+" "+SHOTS[id].n);}).join("");
 }
 function yt(q){return "https://www.youtube.com/results?search_query="+q;}
+function wc(s){return s.trim().split(/\s+/).length;}
 
 /* ================= DOM ================= */
 var slides=$$(".slide"),total=slides.length,index=0,byId={};
 slides.forEach(function(s,i){byId[s.id]=i;});
-var FORMULAS=["F1","F2","F3","F4","F5","F6","F7","F8"];
-var PC={a:"var(--teal)",b:"var(--amber)",c:"var(--magenta)"};
-var PCI={a:"#04140F",b:"#1A1200",c:"#2A0016"};
-var SPECIAL={AVES:{c:"var(--acid)",ink:"#131A00",label:"Field Kit"},F8:{c:"var(--blue)",ink:"#ffffff",label:"F8 · Beat"}};
+var FORMULAS=["F1","F2","F3","F4","F5","F6","F7","F8","F9"];
+var PC={a:"var(--teal)",b:"var(--amber)",c:"var(--magenta)",all:"var(--red)"};
+var PCI={a:"#04140F",b:"#1A1200",c:"#2A0016",all:"#ffffff"};
+var SPECIAL={
+ AVES:{c:"var(--acid)",ink:"#131A00",label:"Field Kit"},
+ F8:{c:"var(--blue)",ink:"#ffffff",label:"F8 · Beat"},
+ F9:{c:"var(--red)",ink:"#ffffff",label:"F9 · Scene",narration:true}
+};
+var ES_TITLES=["Introducción","Aprendizaje","Aprender haciendo","Más allá del aula","Nuestra comunidad","Cierre"];
 var stage=$("#stage"),bar=$("#bar"),cur=$("#cur"),tot=$("#tot"),nowK=$("#nowK"),nowT=$("#nowT"),live=$("#live"),
  map=$("#map"),mapBody=$("#mapBody"),scrim=$("#scrim"),overview=$("#overview"),ovGrid=$("#ovGrid"),help=$("#help"),
  drawer=$("#drawer"),dBody=$("#dBody"),dMeta=$("#dMeta"),dTitle=$("#dTitle"),dPos=$("#dPos"),dPrev=$("#dPrev"),dNext=$("#dNext"),
@@ -1519,7 +1724,8 @@ $$(".stag").forEach(function(g){Array.prototype.forEach.call(g.children,function
   b.className="fi";b.dataset.goto=id;
   b.style.setProperty("--c",SPECIAL[id]?SPECIAL[id].c:PC[s.dataset.cat]);
   b.style.setProperty("--bi",SPECIAL[id]?SPECIAL[id].ink:PCI[s.dataset.cat]);
-  b.innerHTML='<span class="bdg">'+id+'</span><span class="nm">'+s.dataset.fname+'<small>Category '+s.dataset.cat.toUpperCase()+
+  var scope=id==="F9"?"ALL HANDS · rehearsal + Friday":"Category "+s.dataset.cat.toUpperCase();
+  b.innerHTML='<span class="bdg">'+id+'</span><span class="nm">'+s.dataset.fname+'<small>'+scope+
    ' · '+BEATS[id].length+' shot guides</small></span><span class="tm mono">'+s.dataset.dur+'</span><span class="ar">→</span>';
   host.appendChild(b);
  });
@@ -1552,6 +1758,7 @@ $$("[data-techchips]").forEach(function(host){
 $$("[data-fnav]").forEach(function(nav){
  var slide=nav.closest(".slide"),id=slide.id,users=$$('.topic[data-formula="'+id+'"]');
  var html='<span class="lbl">Used by</span>';
+ if(!users.length) html+='<span class="lbl" style="letter-spacing:0;text-transform:none">All-hands film</span>';
  users.forEach(function(t){
   var host=t.closest(".slide");
   html+='<button class="ub" data-goto="'+host.id+'" style="--uc:'+PC[host.dataset.cat]+'"><i></i>'+host.dataset.short+' · '+t.dataset.topic+'</button>';
@@ -1561,6 +1768,23 @@ $$("[data-fnav]").forEach(function(nav){
  html+='<button class="jump" data-goto="'+nxt+'">'+nxt+' →</button>';
  nav.innerHTML=html;
 });
+
+/* narration script slide */
+(function(){
+ var host=$("#scriptGrid"),enW=0,esW=0;
+ host.innerHTML=BEATS.F9.map(function(b,i){
+  var e=wc(b.en),s=wc(b.es);enW+=e;esW+=s;
+  return '<article class="sblock"><header><span class="sn">'+(i+1)+'</span><span class="st mono">'+b.t+'</span>'+
+   '<h3>'+b.n.replace(/^Scene \d+ · /,"")+'<small>'+ES_TITLES[i]+'</small></h3>'+
+   '<span class="rd mono">EN '+e+'w · ~'+Math.round(e/140*60)+'s</span>'+
+   '<button class="jump" data-beat="F9" data-bi="'+i+'">🎥 How to shoot</button></header>'+
+   '<div class="bi"><div class="lang en"><b>🇬🇧 English narration</b><p>'+b.en+'</p></div>'+
+   '<div class="lang es"><b>🇪🇸 Narración en español</b><p>'+b.es+'</p></div></div>'+
+   '<div class="vis"><b>Visuals:</b> '+b.v.join(" · ")+'</div></article>';
+ }).join("");
+ $("#scriptStats").textContent="English ≈ "+enW+" words (~"+Math.round(enW/140*60)+"s of speech) · Español ≈ "+esW+
+  " palabras (~"+Math.round(esW/140*60)+"s) · 150s of video — leave the rest for natural sound and music.";
+})();
 
 /* shot school */
 (function(){
@@ -1652,23 +1876,17 @@ function closeDrawer(quiet){
  if(!map.classList.contains("show")&&!help.classList.contains("show"))scrim.classList.remove("show");
  if(!quiet)writeHash();
 }
-function closeAll(){
- setPanel(map,false);setPanel(overview,false);setPanel(help,false);setPanel(drawer,false);mode=null;
- scrim.classList.remove("show");
- $("#btnMap").setAttribute("aria-expanded","false");$("#btnGrid").setAttribute("aria-expanded","false");
- $("#btnMap").classList.remove("on");$("#btnGrid").classList.remove("on");
- writeHash();
-}
-function toggleMap(){var on=!map.classList.contains("show");closeAll();
- if(on){setPanel(map,true);scrim.classList.add("show");$("#btnMap").setAttribute("aria-expanded","true");$("#btnMap").classList.add("on");go(index,{focus:false,silent:true,keepDrawer:true});}}
-function toggleGrid(){var on=!overview.classList.contains("show");closeAll();
- if(on){setPanel(overview,true);$("#btnGrid").setAttribute("aria-expanded","true");$("#btnGrid").classList.add("on");}}
-function toggleHelp(){var on=!help.classList.contains("show");closeAll();if(on){setPanel(help,true);scrim.classList.add("show");}}
 function clearPanels(){
  setPanel(map,false);setPanel(overview,false);setPanel(help,false);
  $("#btnMap").setAttribute("aria-expanded","false");$("#btnGrid").setAttribute("aria-expanded","false");
  $("#btnMap").classList.remove("on");$("#btnGrid").classList.remove("on");
 }
+function closeAll(){clearPanels();setPanel(drawer,false);mode=null;scrim.classList.remove("show");writeHash();}
+function toggleMap(){var on=!map.classList.contains("show");closeAll();
+ if(on){setPanel(map,true);scrim.classList.add("show");$("#btnMap").setAttribute("aria-expanded","true");$("#btnMap").classList.add("on");go(index,{focus:false,silent:true,keepDrawer:true});}}
+function toggleGrid(){var on=!overview.classList.contains("show");closeAll();
+ if(on){setPanel(overview,true);$("#btnGrid").setAttribute("aria-expanded","true");$("#btnGrid").classList.add("on");}}
+function toggleHelp(){var on=!help.classList.contains("show");closeAll();if(on){setPanel(help,true);scrim.classList.add("show");}}
 
 /* ================= DRAWER ================= */
 function recipe(a,b,c,d){
@@ -1682,28 +1900,37 @@ function openBeat(f,i,opts){
  mode="beat";curF=f;curB=Math.max(0,Math.min(BEATS[f].length-1,i));
  var b=BEATS[f][curB],slide=document.getElementById(f),sp=SPECIAL[f];
  var col=sp?sp.c:PC[slide.dataset.cat],ink=sp?sp.ink:PCI[slide.dataset.cat];
+ var nar=!!(sp&&sp.narration);
  drawer.style.setProperty("--dc",col);
  dMeta.innerHTML='<span style="background:'+col+';color:'+ink+'">'+(sp?sp.label:f)+' '+(curB+1)+'</span><em class="mono">'+b.t+'</em>';
  dTitle.textContent=b.n;
- var html='<div class="goal"><b>Why this beat exists:</b> '+b.g+'</div>';
+ var html='<div class="goal"><b>Why this '+(nar?"scene":"beat")+' exists:</b> '+b.g+'</div>';
  html+='<div class="board">'+boardForBeat(b)+'</div>';
- html+='<div class="dsec"><h4>Shots you need for this beat</h4><div class="dlinks">'+
+ if(b.v){html+='<div class="dsec"><h4>Visuals to capture</h4><div class="box" style="margin:0"><ul>'+
+   b.v.map(function(x){return '<li>🎬 '+x+'</li>';}).join("")+'</ul></div></div>';}
+ html+='<div class="dsec"><h4>Shots you need here</h4><div class="dlinks">'+
   b.s.map(function(id){return '<button class="tc" data-shot="'+id+'">'+SHOTS[id].em+' '+SHOTS[id].n+' →</button>';}).join("")+'</div></div>';
  var primary=SHOTS[b.s[0]];
  html+='<div class="dsec"><h4>Camera recipe · '+primary.n+'</h4>'+recipe(primary.framing,primary.move,primary.audio,primary.light)+'</div>';
  html+='<div class="dsec"><h4>Do this, in order</h4><ol class="dsteps">'+b.st.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></div>';
- html+='<div class="dsec"><h4>Example line</h4><div class="say"><span class="lb">Say it like this</span>“'+b.es+'”<span class="en">EN: “'+b.en+'”</span></div></div>';
+ if(nar){
+  html+='<div class="dsec"><h4>Narration · read exactly as written</h4><div class="say nar"><span class="lb">🇬🇧 English narrator</span>“'+b.en+
+   '”<span class="en">🇪🇸 Español: “'+b.es+'”</span></div></div>';
+ }else{
+  html+='<div class="dsec"><h4>Example line</h4><div class="say"><span class="lb">Say it like this</span>“'+b.es+'”<span class="en">EN: “'+b.en+'”</span></div></div>';
+ }
  html+='<div class="dsec"><div class="avoid"><span>⚠️</span><span><b>Avoid:</b> '+b.av+'</span></div></div>';
  html+='<div class="dsec"><h4>Take it with you</h4><div class="dact">'+
   '<button class="abtn" data-action="copybrief"><svg><use href="#i-copy"/></svg>Copy shot brief</button>'+
-  '<button class="abtn" data-action="copybeat"><svg><use href="#i-link"/></svg>Copy link to this beat</button>'+
+  '<button class="abtn" data-action="copybeat"><svg><use href="#i-link"/></svg>Copy link to this '+(nar?"scene":"beat")+'</button>'+
+  (nar?'<button class="abtn" data-goto="SCRIPT"><svg><use href="#i-mic"/></svg>Full narration</button>':'')+
   '<a class="abtn ext" href="'+yt(primary.q)+'" target="_blank" rel="noopener noreferrer"><svg><use href="#i-ext"/></svg>Watch reference clips</a>'+
   '</div></div>';
  dBody.innerHTML=html;dBody.scrollTop=0;
- dPos.textContent="Beat "+(curB+1)+" of "+BEATS[f].length+" · "+f;
+ dPos.textContent=(nar?"Scene ":"Beat ")+(curB+1)+" of "+BEATS[f].length+" · "+f;
  dPrev.disabled=(curB===0);dNext.disabled=(curB===BEATS[f].length-1);
  clearPanels();setPanel(drawer,true);scrim.classList.add("show");
- live.textContent="Shot guide: "+f+" beat "+(curB+1)+", "+b.n;
+ live.textContent="Shot guide: "+f+" "+(nar?"scene ":"beat ")+(curB+1)+", "+b.n;
  writeHash();
  if(!opts.noFocus){var c=$(".drawer .iconbtn");if(c)c.focus();}
 }
@@ -1727,7 +1954,7 @@ function openShot(id){
  html+='<div class="dsec"><h4>Take it with you</h4><div class="dact">'+
   '<button class="abtn" data-action="copyshot"><svg><use href="#i-copy"/></svg>Copy technique</button>'+
   '<a class="abtn ext" href="'+yt(s.q)+'" target="_blank" rel="noopener noreferrer"><svg><use href="#i-ext"/></svg>Watch reference clips</a>'+
-  '<button class="abtn" data-goto="shots">☰ All 16 techniques</button></div></div>';
+  '<button class="abtn" data-goto="shots">☰ All 17 techniques</button></div></div>';
  dBody.innerHTML=html;dBody.scrollTop=0;
  var si=SHOT_ORDER.indexOf(id);
  dPos.textContent="Technique "+(si+1)+" of "+SHOT_ORDER.length;
@@ -1762,16 +1989,27 @@ function slideLink(){return location.href.split("#")[0]+"#"+slides[index].id;}
 function beatLink(){return location.href.split("#")[0]+"#"+curF+"~"+(curB+1);}
 function briefText(){
  var b=BEATS[curF][curB],p=SHOTS[b.s[0]];
- return curF+" · Beat "+(curB+1)+" · "+b.n+"  ["+b.t+"]\nWHY: "+b.g+
+ return curF+" · "+b.n+"  ["+b.t+"]\nWHY: "+b.g+
+  (b.v?"\nVISUALS: "+b.v.join(" · "):"")+
   "\nSHOTS: "+b.s.map(function(id){return SHOTS[id].n;}).join(" + ")+
   "\nFRAMING: "+p.framing+"\nMOVEMENT: "+p.move+"\nAUDIO: "+p.audio+"\nLIGHT: "+p.light+
   "\nSTEPS:\n1. "+b.st[0]+"\n2. "+b.st[1]+"\n3. "+b.st[2]+
-  "\nLINE (ES): "+b.es+"\nLINE (EN): "+b.en+"\nAVOID: "+b.av+"\n"+beatLink();
+  "\nEN: "+b.en+"\nES: "+b.es+"\nAVOID: "+b.av+"\n"+beatLink();
 }
 function shotText(){
  var s=SHOTS[curS];
  return "SHOT SCHOOL · "+s.n+"\n"+s.p+"\nFRAMING: "+s.framing+"\nMOVEMENT: "+s.move+"\nAUDIO: "+s.audio+"\nLIGHT: "+s.light+
   "\nSTEPS:\n1. "+s.steps[0]+"\n2. "+s.steps[1]+"\n3. "+s.steps[2]+"\nEXAMPLE: "+s.ex+"\nAVOID: "+s.av+"\nReference: "+yt(s.q);
+}
+function scriptText(lang){
+ var head="COLEGIO MENFIS — A Place to Learn, Grow and Discover\nUn lugar para aprender, crecer y descubrir\nDuration 2:30 · 6 scenes · F9 All-Hands\n";
+ var body=BEATS.F9.map(function(b,i){
+  var t=b.t+"  Scene "+(i+1)+" · "+b.n.replace(/^Scene \d+ · /,"")+" / "+ES_TITLES[i];
+  if(lang==="en")return t+"\n"+b.en;
+  if(lang==="es")return t+"\n"+b.es;
+  return t+"\nEN: "+b.en+"\nES: "+b.es;
+ }).join("\n\n");
+ return head+"\n"+body+"\n";
 }
 function fullscreen(){
  var d=document;
@@ -1813,8 +2051,9 @@ document.addEventListener("click",function(e){
  else if(act==="full")fullscreen();
  else if(act==="copy")copyText(slideLink(),"Slide link copied");
  else if(act==="copybrief")copyText(briefText(),"Shot brief copied — paste it in your team chat");
- else if(act==="copybeat")copyText(beatLink(),"Direct link to this beat copied");
+ else if(act==="copybeat")copyText(beatLink(),"Direct link to this scene copied");
  else if(act==="copyshot")copyText(shotText(),"Technique copied");
+ else if(act==="copyscript")copyText(scriptText(a.dataset.lang),({en:"English narration copied",es:"Narración en español copiada",both:"Both narrations copied"})[a.dataset.lang]);
  else if(act==="print"){say("Opening print / PDF view…","var(--violet)");setTimeout(function(){window.print();},220);}
  else if(act==="size")setSize(a.dataset.size);
 });
@@ -1838,7 +2077,7 @@ document.addEventListener("keydown",function(e){
  else if(l==="f")fullscreen();
  else if(l==="c")copyText(slideLink(),"Slide link copied");
  else if(l==="p"){e.preventDefault();window.print();}
- else if(l==="h"){var id=slides[index].id;if(BEATS[id])openBeat(id,0);else{go("shots");say("Shot School — pick a technique","var(--acid)");}}
+ else if(l==="h"){var id=slides[index].id;if(BEATS[id])openBeat(id,0);else if(id==="SCRIPT")openBeat("F9",0);else{go("shots");say("Shot School — pick a technique","var(--acid)");}}
  else if(k==="?"||k==="/")toggleHelp();
 });
 
